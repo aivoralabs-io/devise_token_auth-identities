@@ -1,0 +1,8 @@
+DeviseTokenAuth::Identities.setup do |config|
+  # Domain (tenant) of the request: tokens are kept per domain.
+  # config.domain_resolver = ->(controller) { controller.current_domain&.id }
+
+  # Does the provider confirm the email? Only then it is linked to the user with the same email.
+  # The default trusts `info.email_verified` of the auth hash; name the providers that check addresses themselves:
+  # config.email_verified = ->(auth_hash) { auth_hash['provider'] == 'google_oauth2' && auth_hash.dig('info', 'email_verified') }
+end

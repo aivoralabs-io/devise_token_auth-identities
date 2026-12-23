@@ -1,0 +1,15 @@
+class DeviseTokenAuthCreateAuthentications < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :authentications do |t|
+      t.references :user, null: false, foreign_key: true
+      t.integer :domain_id
+      t.string :provider, null: false, default: 'email'
+      t.string :uid, null: false, default: ''
+      t.text :data
+      t.json :tokens
+      t.timestamps
+    end
+    add_index :authentications, %i[uid provider domain_id], unique: true
+    add_index :authentications, %i[user_id domain_id provider]
+  end
+end
